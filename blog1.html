@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog 1</title>
+  <link rel="stylesheet" href="./static/css/styles.css">
+  <style>
+    :root {
+      --bg: linear-gradient(135deg, #e8f1ff 0%, #c8ddff 48%, #f3d4db 100%);
+      --card: rgba(255, 255, 255, 0.94);
+      --text: #1f2f4a;
+      --muted: #5f6f8d;
+      --accent: #2e63c4;
+      --accent-deep: #b43d57;
+      --border: rgba(46, 99, 196, 0.16);
+      --shadow: 0 24px 60px rgba(31, 47, 74, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 48px 20px;
+      font-family: "DM Sans", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.8;
+    }
+
+    .blog-shell {
+      width: min(100%, 1180px);
+      margin: 0 auto;
+      padding: 40px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .blog-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.75fr) minmax(260px, 320px);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .main-blog {
+      min-width: 0;
+      position: relative;
+      padding: 32px;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at top right, rgba(46, 99, 196, 0.12), transparent 32%),
+        radial-gradient(circle at bottom left, rgba(180, 61, 87, 0.1), transparent 28%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.9));
+      border: 1px solid rgba(46, 99, 196, 0.08);
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .main-blog::before,
+    .main-blog::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .main-blog::before {
+      width: 240px;
+      height: 240px;
+      top: -90px;
+      right: -70px;
+      background: radial-gradient(circle, rgba(46, 99, 196, 0.18), rgba(46, 99, 196, 0));
+    }
+
+    .main-blog::after {
+      width: 220px;
+      height: 220px;
+      bottom: -110px;
+      left: -60px;
+      background: radial-gradient(circle, rgba(180, 61, 87, 0.16), rgba(180, 61, 87, 0));
+    }
+
+    .main-blog > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .blog-kicker {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(180, 61, 87, 0.12);
+      color: var(--accent-deep);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 5vw, 4.6rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
+
+    .blog-subtitle {
+      margin: 18px 0 30px;
+      max-width: 42rem;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .blog-image-wrap {
+      margin: 0 0 28px;
+    }
+
+    .blog-image {
+      display: block;
+      width: min(100%, 520px);
+      max-width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 22px;
+      box-shadow: 0 16px 34px rgba(31, 47, 74, 0.14);
+    }
+
+    .blog-content {
+      display: grid;
+      gap: 18px;
+    }
+
+    p {
+      margin: 0;
+      font-size: 1.02rem;
+      color: #2a3b58;
+    }
+
+    .blog-content p:first-child::first-letter {
+      float: left;
+      margin: 12px 12px 0 0;
+      color: var(--accent-deep);
+      font-size: 4.4rem;
+      font-weight: 700;
+      line-height: 0.88;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 32px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fffaf5;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 14px 30px rgba(46, 99, 196, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .back-link:hover {
+      background: var(--accent-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(180, 61, 87, 0.28);
+    }
+
+    .right-sidebar {
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
+      padding: 22px 18px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(46, 99, 196, 0.08), rgba(180, 61, 87, 0.08));
+      border: 1px solid rgba(46, 99, 196, 0.14);
+      position: sticky;
+      top: 24px;
+    }
+
+    .right-sidebar h3 {
+      margin: 0 0 16px;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .sidebar-post + .sidebar-post {
+      margin-top: 12px;
+    }
+
+    .sidebar-post a {
+      display: block;
+      padding: 14px 15px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.84);
+      color: #20304b;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 8px 18px rgba(31, 47, 74, 0.08);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .right-sidebar .blog-image-wrap {
+      margin: 0 0 10px;
+    }
+
+    .right-sidebar .post-image {
+      display: block;
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: 0 10px 22px rgba(31, 47, 74, 0.1);
+    }
+
+    .sidebar-post a:hover {
+      background: #ffffff;
+      transform: translateX(-4px);
+      box-shadow: 0 12px 24px rgba(31, 47, 74, 0.12);
+    }
+
+    .right-sidebar::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .right-sidebar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .right-sidebar::-webkit-scrollbar-thumb {
+      background: rgba(46, 99, 196, 0.28);
+      border-radius: 999px;
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding: 24px 14px;
+      }
+
+      .blog-shell {
+        padding: 28px 20px;
+        border-radius: 22px;
+      }
+
+      .blog-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .main-blog {
+        padding: 24px;
+      }
+
+      .right-sidebar {
+        max-height: none;
+        position: static;
+      }
+
+      .blog-subtitle,
+      p {
+        font-size: 0.98rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="blog-shell">
+    <div class="blog-layout">
+      <section class="main-blog">
+        <span class="blog-kicker">Creative Journal</span>
+        <h1>Color, Chaos, and Control</h1>
+        <p class="blog-subtitle">
+          A late-night reflection on digital illustration, messy drafts, and the satisfying moment when everything finally clicks.
+        </p>
+        <div class="blog-image-wrap">
+          <img class="blog-image" src="static/images/blog1.jpg" alt="Colorful art desk setup" />
+        </div>
+
+        <section class="blog-content">
+          <p>
+            There's something lowkey addictive about starting with a blank canvas. Like... nothing there, just vibes and pressure at the same time. This piece started off as a random idea at 1am when I was supposed to be sleeping, but somehow it turned into something I'm actually proud of.
+          </p>
+
+          <p>
+            I think what I loved most about this one was playing around with color balance. I didn't want anything too loud but also not boring... that middle ground where everything just <em>works</em>. I spent way too long adjusting tiny details that no one will probably notice, but it mattered to me. Every shade, every shadow, and every highlight had to feel intentional.
+          </p>
+
+          <p>
+            There were moments I almost gave up on it though, like when the colors started clashing and everything looked messy for a second. But I've realized that's literally part of the process: things get ugly before they get good. You just have to trust that it will come together.
+          </p>
+
+          <p>
+            Also, fun fact: I restarted this piece twice, but honestly? No regrets. Each version taught me something different, and by the time I got to the final one, I actually understood what I was trying to create instead of just guessing.
+          </p>
+
+          <p>
+            This project reminded me that creativity isn't always smooth or aesthetic like it looks online. Sometimes it's chaotic, frustrating, and slow... but when it finally clicks, that feeling is unmatched.
+          </p>
+
+          <p>
+            Anyway, I'm really proud of how this turned out. Definitely one of those "trust the process" moments.
+          </p>
+
+          <p>
+            More art soon... maybe.
+          </p>
+        </section>
+
+        <a class="back-link" href="index.html">&larr; Back to Feed</a>
+      </section>
+
+      <aside class="right-sidebar">
+        <h3>More Blogs</h3>
+
+        <!-- <div class="sidebar-post">
+          <a href="blog2.html"></a>
+        </div> -->
+
+        <div class="sidebar-post">
+            <div class="blog-image-wrap">
+                <img class="post-image" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80" alt="Study notes and whiteboard in a library" />
+            </div>
+            <a href="blog3.html">Brian Otieno's Blog</a>
+        </div>
+
+        <div class="sidebar-post">
+            <div class="blog-image-wrap">
+                 <img class="post-image" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80" alt="Study notes and whiteboard in a library" />
+
+            </div>
+          <a href="blog4.html">Amina Noor</a>
+        </div>
+
+        <div class="sidebar-post">
+            <div class="blog-image-wrap">
+             <img class="post-image" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" alt="Students collaborating around a science project" />
+
+            </div>
+          <a href="blog5.html">Study Stress &amp; Soft Life</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

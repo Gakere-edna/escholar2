@@ -1,0 +1,43 @@
+.blog-layout {
+  display: flex;
+  gap: 30px;
+  padding: 40px;
+}
+
+.main-blog {
+  flex: 2;
+  background: white;
+  padding: 30px;
+  border-radius: 14px;
+  line-height: 1.7;
+}
+
+.right-sidebar {
+  flex: 1;
+  max-height: 500px;
+  overflow-y: auto;
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 14px;
+  position: sticky;
+  top: 30px;
+}
+
+.sidebar-post {
+  margin-bottom: 15px;
+}
+
+.sidebar-post a {
+  text-decoration: none;
+  color: #131b35;
+  font-weight: 500;
+  display: block;
+  padding: 10px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.sidebar-post a:hover {
+  background: #eaefff;
+  transform: translateX(5px);
+}
